@@ -170,7 +170,6 @@ h1 { font-size: clamp(2.9rem, 6.25vw, 6rem); }
 }
 .operation-marquee-track > [aria-hidden="true"] { display: none; }
 .hero-actions a:focus-visible { outline-color: #fff2bc; }
-.operation-note { margin: -10px 0 20px; padding: 12px 15px; border-left: 3px solid var(--gold); background: #fcf3dd; }
 .capability-strip { background: #e7edf5; color: var(--navy); border-bottom: 1px solid #ccd6e4; }
 .capability-inner { min-height: 64px; display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; }
 .capability-inner span { display: flex; gap: 12px; align-items: center; justify-content: center; padding: 8px 11px; font-size: .9375rem; font-weight: 650; }

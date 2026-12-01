@@ -168,7 +168,7 @@ page("locations.html", "Locations", "Explore cities to include in a Saudi wareho
 page("contact.html", "Request a warehouse quote", "Prepare a warehouse quote request with your inventory and storage requirements.", "contact.html", `
   ${innerHero("Contact", "Request a warehouse quote", "Prepare a brief with your product category, preferred city and approximate volume.")}
   <section class="section" id="quote"><div class="wrap contact-grid">
-    <div>${sectionHead("Quote request", "Tell us about your inventory", company.email ? "Download a copy of your brief or open it in your email app." : "You can download a copy of your brief. Contact details are pending.")}<p id="operation-note" class="operation-note" hidden>Ask about <strong>Operations Free</strong> in your quote request.</p>${details.length ? `<div class="contact-list">${details.join("")}</div>` : ""}</div>
+    <div>${sectionHead("Quote request", "Tell us about your inventory", company.email ? "Download a copy of your brief or open it in your email app." : "You can download a copy of your brief. Contact details are pending.")}${details.length ? `<div class="contact-list">${details.join("")}</div>` : ""}</div>
     <form id="quote-form" aria-describedby="form-status"${company.email ? ` data-email="${escape(company.email)}"` : ""}>
       <label>Name<input name="Name" autocomplete="name" required maxlength="120"></label>
       <label>Company<input name="Company" autocomplete="organization" maxlength="120"></label>
