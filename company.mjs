@@ -5,6 +5,7 @@ export const company = {
   favicon: "assets/favicon.ico",
   email: "Bayarqsales@outlook.sa",
   phone: "0579260199",
+  whatsappNumber: "966579260199",
   address: "",
   markets: ["Riyadh", "Jeddah", "Dammam"],
   draft: true

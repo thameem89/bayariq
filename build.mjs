@@ -13,6 +13,7 @@ const nav = [
 ];
 const quote = "contact.html#quote";
 const operationQuote = "contact.html?offer=operation-free#quote";
+const whatsapp = "https://wa.me/" + encodeURIComponent(company.whatsappNumber);
 const button = (label, href, style = "primary") =>
   `<a class="button button--${style}" href="${href}">${label}</a>`;
 const photo = (file, alt, attributes = 'loading="lazy"') =>
@@ -60,6 +61,10 @@ function page(file, title, description, active, main) {
     </div>
     <div class="wrap footer-bottom"><small>© ${new Date().getUTCFullYear()} ${name}</small>${company.draft ? "<small>Website draft · Facility images are illustrative</small>" : ""}</div>
   </footer>
+  <nav class="floating-actions" aria-label="Quick actions">
+    ${button("Operation Free", operationQuote, "floating-offer")}
+    ${button("WhatsApp", whatsapp, "whatsapp")}
+  </nav>
 </body>
 </html>`;
   writeFileSync(new URL(`dist/${file}`, import.meta.url), html);
@@ -94,7 +99,10 @@ page("index.html", "Warehousing & logistics in Saudi Arabia", "Explore warehousi
           <span><span class="offer-label">Warehousing offer</span><strong>Operation Free</strong></span>
           <span class="offer-link">Ask about the offer</span>
         </a>
-        <div class="hero-actions">${button("Explore storage solutions", "solutions.html", "outline")}</div>
+        <div class="hero-actions">
+          ${button("Chat on WhatsApp", whatsapp, "whatsapp")}
+          ${button("Explore storage solutions", "solutions.html", "outline")}
+        </div>
       </div>
       <figure class="hero-visual">
         ${photo("hero.jpg", "Illustrative warehouse loading docks with delivery trucks", 'class="home-hero-image" fetchpriority="high"')}
