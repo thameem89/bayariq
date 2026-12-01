@@ -12,6 +12,7 @@ const nav = [
   ["Locations", "locations.html"], ["Contact", "contact.html"]
 ];
 const quote = "contact.html#quote";
+const operationQuote = "contact.html?offer=operation-free#quote";
 const button = (label, href, style = "primary") =>
   `<a class="button button--${style}" href="${href}">${label}</a>`;
 const photo = (file, alt, attributes = 'loading="lazy"') =>
@@ -69,7 +70,7 @@ const sectionHead = (kicker, title, intro) => `<div class="section-head">${label
 const stats = (items, className = "") => `<dl class="detail-grid ${className}">${items.map(([title, detail]) => `<div><dt>${title}</dt><dd>${detail}</dd></div>`).join("")}</dl>`;
 const cards = (list) => `<div class="service-grid">${list.map((service) => `<article class="service-card">
   <a href="${service.key}.html" class="service-link">
-    ${photo(service.image, service.alt)}
+    <div class="service-image">${photo(service.image, service.alt)}</div>
     <div class="service-copy"><h3>${service.title}</h3><p>${service.summary}</p><span>Explore ${service.title.toLowerCase()}</span></div>
   </a>
 </article>`).join("")}</div>`;
@@ -78,19 +79,27 @@ const cta = () => `<section class="cta-band"><div class="wrap cta-inner"><div>${
 function innerHero(kicker, title, intro, image, alt, parent = "") {
   return `<section class="inner-hero"><div class="wrap inner-grid">
     <div><nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span>${parent ? '<a href="solutions.html">Solutions</a><span aria-hidden="true">/</span>' : ""}<span aria-current="page">${kicker}</span></nav>
-    ${label(kicker)}<h1>${title}</h1><p class="hero-lead">${intro}</p></div>
-${image ? photo(image, alt, 'fetchpriority="high"') : ""}
+    ${label(kicker)}<h1>${title}</h1><p class="hero-lead">${intro}</p></div>${image ? photo(image, alt, 'fetchpriority="high"') : ""}
   </div></section>`;
 }
 
 page("index.html", "Warehousing & logistics in Saudi Arabia", "Explore warehousing, specialist storage and logistics planning in Saudi Arabia.", "index.html", `
-  <section class="home-hero">
-    ${photo("hero.jpg", "", 'class="home-hero-image" fetchpriority="high"')}
-    <div class="wrap hero-inner">
-      ${label("Warehouse &amp; logistics · Saudi Arabia")}
-      <h1>Warehousing built around <em>your inventory.</em></h1>
-      <p class="hero-lead">Explore specialist storage, inventory handling and distribution planning for businesses in Saudi Arabia.</p>
-      <div class="hero-actions">${button("Explore solutions", "solutions.html")}${button("Request a quote", quote, "outline")}</div>
+  <section class="home-hero" aria-labelledby="home-title">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        ${label("Warehousing &amp; logistics · Saudi Arabia")}
+        <h1 id="home-title">Make room<br class="hero-line-break"> <em>for what’s next.</em></h1>
+        <p class="hero-lead">Explore flexible warehouse space, specialist storage and distribution planning for your inventory.</p>
+        <a class="operation-offer" href="${operationQuote}">
+          <span><span class="offer-label">Warehousing offer</span><strong>Operation Free</strong></span>
+          <span class="offer-link">Ask about the offer</span>
+        </a>
+        <div class="hero-actions">${button("Explore storage solutions", "solutions.html", "outline")}</div>
+      </div>
+      <figure class="hero-visual">
+        ${photo("hero.jpg", "Illustrative warehouse loading docks with delivery trucks", 'class="home-hero-image" fetchpriority="high"')}
+        <span class="hero-frame" aria-hidden="true"></span>
+      </figure>
     </div>
   </section>
   <div class="capability-strip"><div class="wrap capability-inner">
@@ -148,7 +157,7 @@ page("locations.html", "Locations", "Explore cities to include in a Saudi wareho
 page("contact.html", "Request a warehouse quote", "Prepare a warehouse quote request with your inventory and storage requirements.", "contact.html", `
   ${innerHero("Contact", "Request a warehouse quote", "Prepare a brief with your product category, preferred city and approximate volume.")}
   <section class="section" id="quote"><div class="wrap contact-grid">
-    <div>${sectionHead("Quote request", "Tell us about your inventory", company.email ? "Download a copy of your brief or open it in your email app." : "You can download a copy of your brief. Contact details are pending.")}${details.length ? `<div class="contact-list">${details.join("")}</div>` : ""}</div>
+    <div>${sectionHead("Quote request", "Tell us about your inventory", company.email ? "Download a copy of your brief or open it in your email app." : "You can download a copy of your brief. Contact details are pending.")}<p id="operation-note" class="operation-note" hidden>Ask about <strong>Operation Free</strong> in your quote request.</p>${details.length ? `<div class="contact-list">${details.join("")}</div>` : ""}</div>
     <form id="quote-form" aria-describedby="form-status"${company.email ? ` data-email="${escape(company.email)}"` : ""}>
       <label>Name<input name="Name" autocomplete="name" required maxlength="120"></label>
       <label>Company<input name="Company" autocomplete="organization" maxlength="120"></label>

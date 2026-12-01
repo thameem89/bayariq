@@ -17,12 +17,29 @@ if (menu && navigation) {
   });
 }
 
+if ("IntersectionObserver" in window && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+  const cards = new IntersectionObserver((entries, observer) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add("is-in-view");
+      observer.unobserve(entry.target);
+    }
+  }, { threshold: 0.2 });
+  document.querySelectorAll(".service-card").forEach((card) => cards.observe(card));
+}
+
 const form = document.getElementById("quote-form");
 if (form) {
+  const params = new URLSearchParams(window.location.search);
   const city = document.getElementById("quote-city");
-  const requestedCity = new URLSearchParams(window.location.search).get("city");
+  const requestedCity = params.get("city");
   if (Array.from(city.options).some((option) => option.value === requestedCity)) {
     city.value = requestedCity;
+  }
+  if (params.get("offer") === "operation-free") {
+    document.getElementById("operation-note").hidden = false;
+    const requirements = form.elements.namedItem("Additional requirements");
+    if (!requirements.value) requirements.value = "I’d like to learn more about Operation Free.";
   }
 
   form.addEventListener("submit", (event) => {
