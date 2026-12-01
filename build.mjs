@@ -12,7 +12,6 @@ const nav = [
   ["Locations", "locations.html"], ["Contact", "contact.html"]
 ];
 const quote = "contact.html#quote";
-const operationQuote = "contact.html?offer=operation-free#quote";
 const whatsapp = "https://wa.me/" + encodeURIComponent(company.whatsappNumber);
 const button = (label, href, style = "primary") =>
   `<a class="button button--${style}" href="${href}">${label}</a>`;
@@ -62,9 +61,9 @@ function page(file, title, description, active, main) {
     <div class="wrap footer-bottom"><small>© ${new Date().getUTCFullYear()} ${name}</small>${company.draft ? "<small>Website draft · Facility images are illustrative</small>" : ""}</div>
   </footer>
   <nav class="floating-actions" aria-label="Quick actions">
-    <a class="floating-action floating-action--offer" href="${operationQuote}">
+    <a class="floating-action floating-action--offer" href="${quote}">
       <span class="floating-action-mark" aria-hidden="true">✦</span>
-      <span>Operations Free</span>
+      <span>get a quote</span>
     </a>
     <a class="floating-action floating-action--whatsapp" href="${whatsapp}">
       <img class="floating-action-logo" src="assets/whatsapp-logo.png" alt="" width="32" height="32">
@@ -77,6 +76,9 @@ function page(file, title, description, active, main) {
 }
 
 const label = (value) => `<p class="eyebrow">${value}</p>`;
+const offerMessages = `
+  <span class="operation-marquee-message"><span class="operation-siren" aria-hidden="true"></span><span>Operation Free</span></span>
+  <span class="operation-marquee-message"><span class="operation-siren" aria-hidden="true"></span><span lang="ar" dir="rtl">عمليات مجانية</span></span>`;
 const sectionHead = (kicker, title, intro) => `<div class="section-head">${label(kicker)}<h2>${title}</h2>${intro ? `<p>${intro}</p>` : ""}</div>`;
 const stats = (items, className = "") => `<dl class="detail-grid ${className}">${items.map(([title, detail]) => `<div><dt>${title}</dt><dd>${detail}</dd></div>`).join("")}</dl>`;
 const cards = (list) => `<div class="service-grid">${list.map((service) => `<article class="service-card">
@@ -98,11 +100,14 @@ page("index.html", "Warehousing & logistics in Saudi Arabia", "Explore warehousi
   <section class="home-hero" aria-labelledby="home-title">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        ${label("Warehousing &amp; logistics · Saudi Arabia")}
+        <p class="eyebrow hero-caption">A vision for A better Deal.</p>
         <h1 id="home-title">Make room<br class="hero-line-break"> <em>for what’s next.</em></h1>
         <p class="hero-lead">Explore flexible warehouse space, specialist storage and distribution planning for your inventory.</p>
         <p class="operation-marquee">
-          <strong class="operation-marquee-track"><span class="operation-siren" aria-hidden="true"></span><span>OPERATIONS FREE</span></strong>
+          <strong class="operation-marquee-track">
+            <span class="operation-marquee-group">${offerMessages}</span>
+            <span class="operation-marquee-group operation-marquee-repeat" aria-hidden="true">${offerMessages}</span>
+          </strong>
         </p>
         <div class="hero-actions">
           ${button("Chat on WhatsApp", whatsapp, "whatsapp")}

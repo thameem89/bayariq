@@ -118,6 +118,7 @@ button, summary { cursor: pointer; }
   padding-block: clamp(54px, 6vw, 92px);
 }
 .hero-copy .eyebrow, .inner-hero .eyebrow, .cta-band .eyebrow { color: #e5be69; }
+.hero-caption { text-transform: none; }
 h1 { font-size: clamp(2.9rem, 6.25vw, 6rem); }
 .home-hero h1 { font-size: clamp(3.05rem, 5.85vw, 5.75rem); margin-block: 18px 20px; text-wrap: initial; }
 .home-hero h1 em { color: #e8bf66; font-style: normal; }
@@ -155,7 +156,7 @@ h1 { font-size: clamp(2.9rem, 6.25vw, 6rem); }
   pointer-events: none;
 }
 .operation-marquee {
-  container-type: inline-size;
+  overflow: hidden;
   margin-top: 20px;
   padding: 9px 5px;
   color: #ff6875;
@@ -165,11 +166,21 @@ h1 { font-size: clamp(2.9rem, 6.25vw, 6rem); }
   text-shadow: 0 0 11px #ff344b80;
 }
 .operation-marquee-track {
+  display: flex;
+}
+.operation-marquee-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4em 1.4em;
+}
+.operation-marquee-repeat { display: none; }
+.operation-marquee-message {
   display: inline-flex;
   align-items: center;
   gap: .32em;
-  max-width: 100%;
+  text-transform: uppercase;
 }
+.operation-marquee-message [lang="ar"] { letter-spacing: normal; }
 .operation-siren {
   position: relative;
   width: 1.12em;
@@ -231,9 +242,15 @@ h1 { font-size: clamp(2.9rem, 6.25vw, 6rem); }
   .hero-visual { animation: hero-enter 750ms 90ms ease-out both; }
   .service-card, .service-link img { transition: transform 240ms ease, box-shadow 240ms ease; }
   .floating-action { transition: transform 160ms ease; }
-  @supports (width: 1cqi) {
-    .operation-marquee-track { animation: offer-marquee 5.5s linear infinite; }
+  .operation-marquee-track { width: max-content; animation: offer-marquee 9s linear infinite; }
+  .operation-marquee-group {
+    flex: none;
+    flex-wrap: nowrap;
+    padding-inline-end: 1.4em;
+    white-space: nowrap;
   }
+  .operation-marquee-repeat { display: flex; }
+  .operation-marquee:hover .operation-marquee-track { animation-play-state: paused; }
   .service-card.is-in-view { animation: card-enter 475ms ease-out both; }
   @media (hover: hover) {
     .floating-action:hover { transform: translateY(-3px); }
@@ -243,12 +260,7 @@ h1 { font-size: clamp(2.9rem, 6.25vw, 6rem); }
   }
 }
 @keyframes hero-enter { from { opacity: .65; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes offer-marquee {
-  0% { transform: translateX(max(0px, calc(100cqi - 100%))); opacity: 0; }
-  9%, 91% { opacity: 1; }
-  50% { text-shadow: 0 0 8px #ff8793a6, 0 0 21px #ff334c99; }
-  100% { transform: translateX(0); opacity: 0; }
-}
+@keyframes offer-marquee { to { transform: translateX(-50%); } }
 @keyframes card-enter { from { opacity: .7; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 85px); align-items: center; }
 .split > img { height: 100%; min-height: 350px; max-height: 520px; aspect-ratio: 1.08; object-fit: cover; border-radius: 6px; }
