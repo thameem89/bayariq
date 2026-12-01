@@ -153,30 +153,20 @@ h1 { font-size: clamp(2.9rem, 6.25vw, 6rem); }
   border-inline-start: 2px solid var(--gold);
   pointer-events: none;
 }
-.offer-row {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 28px;
+.operation-marquee {
+  container-type: inline-size;
+  margin-top: 24px;
+  color: #ffdc85;
+  font-size: clamp(1.3rem, 2.1vw, 1.65rem);
+  line-height: 1.3;
+  letter-spacing: .015em;
+  text-shadow: 0 0 9px #f5c66f77;
 }
-.operation-offer {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 48px;
-  padding: 8px 13px;
-  border: 1px solid #f7d98c;
-  border-radius: 5px 5px 16px 5px;
-  background: linear-gradient(110deg, #f4d78c, #dbac48);
-  color: var(--dark);
-  box-shadow: 0 0 12px #f1c46142;
+.operation-marquee strong {
+  display: inline-block;
   white-space: nowrap;
 }
-.operation-offer strong { font-size: clamp(1.15rem, 1.8vw, 1.45rem); letter-spacing: -.025em; line-height: 1.2; }
-.button--offer-enquiry { padding-inline: 13px; border-color: #e6c479; color: #ffe9b3; background: #071a333d; }
-.button--offer-enquiry:hover { background: #f4d78c21; }
-.button--offer-enquiry:focus-visible, .hero-actions a:focus-visible { outline-color: #fff2bc; }
+.hero-actions a:focus-visible { outline-color: #fff2bc; }
 .operation-note { margin: -10px 0 20px; padding: 12px 15px; border-left: 3px solid var(--gold); background: #fcf3dd; }
 .capability-strip { background: #e7edf5; color: var(--navy); border-bottom: 1px solid #ccd6e4; }
 .capability-inner { min-height: 64px; display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; }
@@ -205,7 +195,7 @@ h1 { font-size: clamp(2.9rem, 6.25vw, 6rem); }
   .hero-visual { animation: hero-enter 750ms 90ms ease-out both; }
   .service-card, .service-link img { transition: transform 240ms ease, box-shadow 240ms ease; }
   .floating-action { transition: transform 160ms ease; }
-  .operation-offer { animation: offer-glow 2s 400ms ease-in-out 2; }
+  .operation-marquee strong { animation: offer-marquee 3.6s 200ms ease-out both; }
   .service-card.is-in-view { animation: card-enter 475ms ease-out both; }
   @media (hover: hover) {
     .floating-action:hover { transform: translateY(-3px); }
@@ -215,8 +205,10 @@ h1 { font-size: clamp(2.9rem, 6.25vw, 6rem); }
   }
 }
 @keyframes hero-enter { from { opacity: .65; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes offer-glow {
-  50% { box-shadow: 0 0 7px #ffe4a0b0, 0 0 26px #f1c46184; }
+@keyframes offer-marquee {
+  from { transform: translateX(max(0px, calc(100cqi - 100%))); }
+  45% { text-shadow: 0 0 7px #ffe7a8c0, 0 0 22px #f5c66f99; }
+  to { transform: translateX(0); }
 }
 @keyframes card-enter { from { opacity: .7; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 85px); align-items: center; }
