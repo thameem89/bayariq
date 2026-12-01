@@ -101,7 +101,9 @@ page("index.html", "Warehousing & logistics in Saudi Arabia", "Explore warehousi
         ${label("Warehousing &amp; logistics · Saudi Arabia")}
         <h1 id="home-title">Make room<br class="hero-line-break"> <em>for what’s next.</em></h1>
         <p class="hero-lead">Explore flexible warehouse space, specialist storage and distribution planning for your inventory.</p>
-        <p class="operation-marquee"><strong class="operation-marquee-track"><span>OPERATIONS FREE</span><span aria-hidden="true">OPERATIONS FREE</span></strong></p>
+        <p class="operation-marquee">
+          <strong class="operation-marquee-track"><span class="operation-siren" aria-hidden="true"></span><span>OPERATIONS FREE</span></strong>
+        </p>
         <div class="hero-actions">
           ${button("Chat on WhatsApp", whatsapp, "whatsapp")}
           ${button("Explore storage solutions", "solutions.html", "outline")}
