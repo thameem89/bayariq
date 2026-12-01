@@ -62,8 +62,14 @@ function page(file, title, description, active, main) {
     <div class="wrap footer-bottom"><small>© ${new Date().getUTCFullYear()} ${name}</small>${company.draft ? "<small>Website draft · Facility images are illustrative</small>" : ""}</div>
   </footer>
   <nav class="floating-actions" aria-label="Quick actions">
-    ${button("Operation Free", operationQuote, "floating-offer")}
-    ${button("WhatsApp", whatsapp, "whatsapp")}
+    <a class="floating-action floating-action--offer" href="${operationQuote}">
+      <span class="floating-action-mark" aria-hidden="true">✦</span>
+      <span>Operation Free</span>
+    </a>
+    <a class="floating-action floating-action--whatsapp" href="${whatsapp}">
+      <img class="floating-action-logo" src="assets/whatsapp-logo.png" alt="" width="32" height="32">
+      <span>WhatsApp</span>
+    </a>
   </nav>
 </body>
 </html>`;

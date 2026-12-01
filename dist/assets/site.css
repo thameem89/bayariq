@@ -53,18 +53,54 @@ button, summary { cursor: pointer; }
   right: calc(clamp(12px, 2vw, 24px) + env(safe-area-inset-right, 0px));
   bottom: calc(clamp(12px, 2vw, 24px) + env(safe-area-inset-bottom, 0px));
   display: grid;
-  justify-items: end;
-  gap: 8px;
+  gap: 9px;
 }
-.floating-actions .button {
-  min-height: 44px;
-  padding-inline: 15px;
-  border: 1px solid #ffffffb3;
+.floating-action {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 50px;
+  padding: 7px 14px 7px 8px;
+  border: 1px solid;
   border-radius: 999px;
-  box-shadow: 0 4px 15px #071a3340;
+  box-shadow: 0 5px 16px #071a3347;
+  color: white;
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: .875rem;
+  font-weight: 750;
+  line-height: 1.2;
 }
-.button--floating-offer { background: #f4d78c; color: var(--dark); }
-.button--floating-offer:hover { background: #ffe7ab; }
+.floating-action--offer {
+  border-color: #d7ae5c;
+  background: linear-gradient(120deg, #25466f, var(--navy) 76%);
+  color: #ffe9b3;
+}
+.floating-action--whatsapp {
+  border-color: #6fd99f;
+  background: linear-gradient(120deg, #0b6c45, #084332 80%);
+}
+.floating-action-mark, .floating-action-logo {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+}
+.floating-action-mark {
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffdf8f;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #ffe5a1, #d5a442);
+  color: var(--dark);
+  font-size: 1.15rem;
+}
+.floating-action--offer:hover { background: #213e65; }
+.floating-action--whatsapp:hover { background: #096347; }
+.floating-action:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 1px;
+  box-shadow: 0 0 0 5px var(--navy);
+}
 .menu-button { display: none; font-weight: 650; color: var(--navy); background: white; border: 1px solid var(--line); border-radius: 4px; padding: 8px 13px; min-height: 44px; }
 .eyebrow { display: flex; align-items: center; gap: 10px; color: #785116; font-size: .875rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
 .eyebrow::before { content: ""; width: 25px; height: 2px; flex: 0 0 25px; background: var(--gold); }
@@ -168,6 +204,7 @@ h1 { font-size: clamp(2.9rem, 6.25vw, 6rem); }
   .hero-copy { animation: hero-enter 560ms ease-out both; }
   .hero-visual { animation: hero-enter 750ms 90ms ease-out both; }
   .operation-offer, .service-card, .service-link img { transition: transform 240ms ease, box-shadow 240ms ease; }
+  .floating-action { transition: transform 160ms ease; }
   .operation-offer::after {
     content: "";
     position: absolute;
@@ -179,6 +216,7 @@ h1 { font-size: clamp(2.9rem, 6.25vw, 6rem); }
   }
   .service-card.is-in-view { animation: card-enter 475ms ease-out both; }
   @media (hover: hover) {
+    .floating-action:hover { transform: translateY(-3px); }
     .operation-offer:hover, .service-card:hover { transform: translateY(-3px); }
     .service-card:hover { box-shadow: 0 12px 27px #12284426; }
     .service-link:hover img { transform: scale(1.045); }
@@ -211,7 +249,7 @@ summary { font-weight: 700; }
 .site-footer nav a { text-decoration: none; }
 .site-footer nav a:hover { text-decoration: underline; }
 .footer-bottom { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; padding-block: 17px; border-top: 1px solid #ffffff2e; }
-.footer-bottom > :last-child { padding-right: 150px; }
+.footer-bottom > :last-child { padding-right: 175px; }
 .inner-hero { background: var(--navy); color: white; padding-block: clamp(36px, 6vw, 75px); }
 .inner-grid { display: grid; grid-template-columns: 1fr; align-items: center; gap: clamp(25px, 5vw, 74px); }
 .inner-grid:has(img) { grid-template-columns: 1.05fr .95fr; }
@@ -260,7 +298,7 @@ form textarea { resize: vertical; }
   .cta-inner { align-items: flex-start; flex-direction: column; }
 }
 @media (max-width: 500px) {
-  .footer-bottom { padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)); }
+  .footer-bottom { padding-bottom: calc(130px + env(safe-area-inset-bottom, 0px)); }
   .footer-bottom > :last-child { padding-right: 0; }
   .capability-inner { width: 100%; min-height: 60px; }
   .capability-inner span { text-align: center; font-size: .8125rem; line-height: 1.2; }
