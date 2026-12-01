@@ -63,7 +63,7 @@ function page(file, title, description, active, main) {
   <nav class="floating-actions" aria-label="Quick actions">
     <a class="floating-action floating-action--offer" href="${quote}">
       <span class="floating-action-mark" aria-hidden="true">✦</span>
-      <span>get a quote</span>
+      <span>Get a quote</span>
     </a>
     <a class="floating-action floating-action--whatsapp" href="${whatsapp}">
       <img class="floating-action-logo" src="assets/whatsapp-logo.png" alt="" width="32" height="32">
