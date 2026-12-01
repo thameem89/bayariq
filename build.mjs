@@ -64,7 +64,7 @@ function page(file, title, description, active, main) {
   <nav class="floating-actions" aria-label="Quick actions">
     <a class="floating-action floating-action--offer" href="${operationQuote}">
       <span class="floating-action-mark" aria-hidden="true">✦</span>
-      <span>Operation Free</span>
+      <span>Operations Free</span>
     </a>
     <a class="floating-action floating-action--whatsapp" href="${whatsapp}">
       <img class="floating-action-logo" src="assets/whatsapp-logo.png" alt="" width="32" height="32">
@@ -101,10 +101,10 @@ page("index.html", "Warehousing & logistics in Saudi Arabia", "Explore warehousi
         ${label("Warehousing &amp; logistics · Saudi Arabia")}
         <h1 id="home-title">Make room<br class="hero-line-break"> <em>for what’s next.</em></h1>
         <p class="hero-lead">Explore flexible warehouse space, specialist storage and distribution planning for your inventory.</p>
-        <a class="operation-offer" href="${operationQuote}">
-          <span><span class="offer-label">Warehousing offer</span><strong>Operation Free</strong></span>
-          <span class="offer-link">Ask about the offer</span>
-        </a>
+        <div class="offer-row">
+          <p class="operation-offer"><span aria-hidden="true">✦</span><strong>Operations Free</strong></p>
+          ${button("Ask about the offer", operationQuote, "offer-enquiry")}
+        </div>
         <div class="hero-actions">
           ${button("Chat on WhatsApp", whatsapp, "whatsapp")}
           ${button("Explore storage solutions", "solutions.html", "outline")}
@@ -171,7 +171,7 @@ page("locations.html", "Locations", "Explore cities to include in a Saudi wareho
 page("contact.html", "Request a warehouse quote", "Prepare a warehouse quote request with your inventory and storage requirements.", "contact.html", `
   ${innerHero("Contact", "Request a warehouse quote", "Prepare a brief with your product category, preferred city and approximate volume.")}
   <section class="section" id="quote"><div class="wrap contact-grid">
-    <div>${sectionHead("Quote request", "Tell us about your inventory", company.email ? "Download a copy of your brief or open it in your email app." : "You can download a copy of your brief. Contact details are pending.")}<p id="operation-note" class="operation-note" hidden>Ask about <strong>Operation Free</strong> in your quote request.</p>${details.length ? `<div class="contact-list">${details.join("")}</div>` : ""}</div>
+    <div>${sectionHead("Quote request", "Tell us about your inventory", company.email ? "Download a copy of your brief or open it in your email app." : "You can download a copy of your brief. Contact details are pending.")}<p id="operation-note" class="operation-note" hidden>Ask about <strong>Operations Free</strong> in your quote request.</p>${details.length ? `<div class="contact-list">${details.join("")}</div>` : ""}</div>
     <form id="quote-form" aria-describedby="form-status"${company.email ? ` data-email="${escape(company.email)}"` : ""}>
       <label>Name<input name="Name" autocomplete="name" required maxlength="120"></label>
       <label>Company<input name="Company" autocomplete="organization" maxlength="120"></label>

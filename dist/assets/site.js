@@ -39,7 +39,7 @@ if (form) {
   if (params.get("offer") === "operation-free") {
     document.getElementById("operation-note").hidden = false;
     const requirements = form.elements.namedItem("Additional requirements");
-    if (!requirements.value) requirements.value = "I’d like to learn more about Operation Free.";
+    if (!requirements.value) requirements.value = "I’d like to learn more about Operations Free.";
   }
 
   form.addEventListener("submit", (event) => {
