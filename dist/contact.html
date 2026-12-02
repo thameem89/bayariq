@@ -8,6 +8,7 @@
   <meta name="theme-color" content="#0b2345">
   <title>Request a warehouse quote | BayariQ Al Riyadha</title>
   <link rel="icon" href="assets/favicon.ico">
+  <link rel="alternate" hreflang="ar" href="/ar/contact.html">
   <link rel="stylesheet" href="assets/site.css">
   <script src="assets/site.js" defer></script>
 </head>
@@ -17,6 +18,7 @@
     <div class="topline"><div class="wrap topline-inner"><span>Warehousing &amp; logistics</span><span>Saudi Arabia</span></div></div>
     <div class="wrap header-inner">
       <a class="brand" href="index.html"><img src="assets/brand-logo.webp" alt="BayariQ Al Riyadha"></a>
+      <a class="language-switch" href="/ar/contact.html" lang="ar" hreflang="ar" dir="rtl">العربية</a>
       <button type="button" class="menu-button" aria-expanded="false" aria-controls="main-nav" hidden>Menu</button>
       <nav id="main-nav" class="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="solutions.html">Solutions</a><a href="about.html">About</a><a href="locations.html">Locations</a><a href="contact.html" aria-current="page">Contact</a></nav>
       <a class="button button--nav" href="contact.html#quote">Request a quote</a>
@@ -28,28 +30,33 @@
     <p class="eyebrow">Contact</p><h1>Request a warehouse quote</h1><p class="hero-lead">Prepare a brief with your product category, preferred city and approximate volume.</p></div>
   </div></section>
   <section class="section" id="quote"><div class="wrap contact-grid">
-    <div><div class="section-head"><p class="eyebrow">Quote request</p><h2>Tell us about your inventory</h2><p>Download a copy of your brief or open it in your email app.</p></div><div class="contact-list"><a href="mailto:Bayarqsales@outlook.sa">Bayarqsales@outlook.sa</a><a href="tel:0579260199">0579260199</a></div></div>
-    <form id="quote-form" aria-describedby="form-status" data-email="Bayarqsales@outlook.sa">
-      <label>Name<input name="Name" autocomplete="name" required maxlength="120"></label>
-      <label>Company<input name="Company" autocomplete="organization" maxlength="120"></label>
-      <label>Email<input name="Email" type="email" autocomplete="email" required maxlength="160"></label>
-      <label>Preferred city<select name="Preferred city" id="quote-city" required>
-        <option value="">Select a city</option><option>Riyadh</option><option>Jeddah</option><option>Dammam</option><option>Other</option>
+    <div><div class="section-head"><p class="eyebrow">Quote request</p><h2>Tell us about your inventory</h2><p>Download a copy of your brief or open it in your email app.</p></div><div class="contact-list"><a dir="ltr" href="mailto:Bayarqsales@outlook.sa">Bayarqsales@outlook.sa</a><a dir="ltr" href="tel:0579260199">0579260199</a></div></div>
+    <form id="quote-form" aria-describedby="form-status"
+      data-brief-title="Warehouse quote request"
+      data-brief-filename="warehouse-quote-request.txt"
+      data-email-status="Review and send the draft in your email app."
+      data-download-status="Your brief is ready to download."
+      data-offer-message="I’d like to learn more about Operations Free." data-email="Bayarqsales@outlook.sa">
+      <label><span>Name</span><input name="Name" autocomplete="name" required maxlength="120"></label>
+      <label><span>Company</span><input name="Company" autocomplete="organization" maxlength="120"></label>
+      <label><span>Email</span><input name="Email" type="email" dir="ltr" autocomplete="email" required maxlength="160"></label>
+      <label><span>Preferred city</span><select name="Preferred city" id="quote-city" required>
+        <option value="">Select a city</option><option value="Riyadh">Riyadh</option><option value="Jeddah">Jeddah</option><option value="Dammam">Dammam</option><option value="Other">Other</option>
       </select></label>
-      <label>Storage type<select name="Storage type" required><option value="">Select storage type</option><option>Medical storage</option><option>Food storage</option><option>Cosmetics storage</option><option>Cold storage</option><option>General warehousing / 3PL</option></select></label>
-      <label>Estimated pallet count<input name="Estimated pallet count" type="number" min="1" step="1"></label>
-      <label class="form-wide">Additional requirements<textarea name="Additional requirements" rows="4" maxlength="2000" placeholder="Start date, temperature range or handling needs"></textarea></label>
+      <label><span>Storage type</span><select name="Storage type" required><option value="">Select storage type</option><option>Medical storage</option><option>Food storage</option><option>Cosmetics storage</option><option>Cold storage</option><option>General warehousing / 3PL</option></select></label>
+      <label><span>Estimated pallet count</span><input name="Estimated pallet count" type="number" min="1" step="1"></label>
+      <label class="form-wide"><span>Additional requirements</span><textarea name="Additional requirements" rows="4" maxlength="2000" placeholder="Start date, temperature range or handling needs"></textarea></label>
       <div class="form-wide form-actions"><button class="button button--primary" type="submit" value="download" disabled>Download brief</button><button class="button button--line" type="submit" value="email" disabled>Open in email app</button></div>
       <noscript class="form-wide">Enable JavaScript to prepare a quote brief.</noscript>
       <p class="form-wide" id="form-status" role="status">Your information stays in this form until you choose an action.</p>
     </form>
   </div></section>
-</main>
+  </main>
   <footer class="site-footer">
     <div class="wrap footer-main">
       <div><a class="brand" href="index.html"><img src="assets/brand-logo-reverse.webp" alt="BayariQ Al Riyadha"></a><p>Warehousing and logistics in Saudi Arabia.</p></div>
       <nav aria-label="Footer navigation"><a href="index.html">Home</a><a href="solutions.html">Solutions</a><a href="about.html">About</a><a href="locations.html">Locations</a><a href="contact.html" aria-current="page">Contact</a></nav>
-      <div class="footer-contact"><a href="mailto:Bayarqsales@outlook.sa">Bayarqsales@outlook.sa</a><a href="tel:0579260199">0579260199</a></div>
+      <div class="footer-contact"><a dir="ltr" href="mailto:Bayarqsales@outlook.sa">Bayarqsales@outlook.sa</a><a dir="ltr" href="tel:0579260199">0579260199</a></div>
     </div>
     <div class="wrap footer-bottom"><small>© 2026 BayariQ Al Riyadha</small><small>Website draft · Facility images are illustrative</small></div>
   </footer>

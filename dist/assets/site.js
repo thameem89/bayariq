@@ -1,5 +1,13 @@
 const menu = document.querySelector(".menu-button");
 const navigation = document.getElementById("main-nav");
+const languageSwitch = document.querySelector(".language-switch");
+
+if (languageSwitch) {
+  const alternate = new URL(languageSwitch.href);
+  alternate.search = window.location.search;
+  alternate.hash = window.location.hash;
+  languageSwitch.href = alternate.href;
+}
 
 if (menu && navigation) {
   menu.hidden = false;
@@ -30,6 +38,20 @@ if ("IntersectionObserver" in window && window.matchMedia("(prefers-reduced-moti
 
 const form = document.getElementById("quote-form");
 if (form) {
+  if (document.documentElement.lang === "ar") {
+    const messages = {
+      valueMissing: "يرجى إكمال هذا الحقل.",
+      typeMismatch: "يرجى إدخال عنوان بريد إلكتروني صالح.",
+      badInput: "يرجى إدخال رقم صالح.",
+      rangeUnderflow: "يرجى إدخال عدد لا يقل عن ١.",
+      stepMismatch: "يرجى إدخال عدد صحيح."
+    };
+    form.addEventListener("invalid", ({ target }) => {
+      const rule = Object.keys(messages).find((key) => target.validity[key]);
+      if (rule) target.setCustomValidity(messages[rule]);
+    }, true);
+    form.addEventListener("input", ({ target }) => target.setCustomValidity(""));
+  }
   const params = new URLSearchParams(window.location.search);
   const city = document.getElementById("quote-city");
   const requestedCity = params.get("city");
@@ -38,30 +60,35 @@ if (form) {
   }
   if (params.get("offer") === "operation-free") {
     const requirements = form.elements.namedItem("Additional requirements");
-    if (!requirements.value) requirements.value = "I’d like to learn more about Operations Free.";
+    if (!requirements.value) requirements.value = form.dataset.offerMessage;
   }
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    const fields = Array.from(new FormData(form), ([label, value]) => [label, value.trim()]);
-    const brief = ["Warehouse quote request", "", ...fields
-      .filter(([, value]) => value)
-      .map(([label, value]) => `${label}: ${value}`)].join("\n");
+    const fields = Array.from(new FormData(form))
+      .filter(([, value]) => value.trim())
+      .map(([name, value]) => {
+        const field = form.elements.namedItem(name);
+        const label = field.labels[0].firstElementChild.textContent;
+        const displayValue = field.selectedOptions?.[0]?.textContent ?? value;
+        return `${label}: ${displayValue.trim()}`;
+      });
+    const brief = [form.dataset.briefTitle, "", ...fields].join("\n");
     const status = document.getElementById("form-status");
     if (event.submitter?.value === "email" && form.dataset.email) {
-      window.location.href = `mailto:${form.dataset.email}?subject=Warehouse%20quote%20request&body=${encodeURIComponent(brief)}`;
-      status.textContent = "Review and send the draft in your email app.";
+      window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(form.dataset.briefTitle)}&body=${encodeURIComponent(brief)}`;
+      status.textContent = form.dataset.emailStatus;
       return;
     }
     const download = document.createElement("a");
     download.href = URL.createObjectURL(new Blob([brief], { type: "text/plain;charset=utf-8" }));
-    download.download = "warehouse-quote-request.txt";
+    download.download = form.dataset.briefFilename;
     document.body.append(download);
     download.click();
     download.remove();
     const url = download.href;
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-    status.textContent = "Your brief is ready to download.";
+    status.textContent = form.dataset.downloadStatus;
   });
 
   form.querySelectorAll('button[type="submit"]').forEach((button) => {
