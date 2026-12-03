@@ -123,6 +123,14 @@ function renderSite(locale) {
   </div></section>`;
   }
 
+  const heroPhotos = [
+    ["hero-forklift-operator.jpg", "Illustration of a uniformed BayariQ worker moving a pallet by forklift", "Show forklift operator"],
+    ["hero-warehouse-dispatch.jpg", "Illustration of a uniformed BayariQ worker scanning cartons beside a forklift lane", "Show warehouse dispatch"],
+    ["hero-loading-dock.jpg", "Illustration of uniformed BayariQ workers loading a truck by forklift", "Show truck loading"],
+    ["hero-rack-handling.jpg", "Illustration of a uniformed BayariQ forklift operator handling a pallet by the storage racks", "Show pallet storage"],
+    ["hero-pallet-staging.jpg", "Illustration of a uniformed BayariQ worker checking a pallet in the receiving area", "Show inbound receiving"]
+  ];
+
   page("index.html", t("Warehousing & logistics in Saudi Arabia"), t("Explore warehousing, specialist storage and logistics planning in Saudi Arabia."), "index.html", `
   <section class="home-hero" aria-labelledby="home-title">
     <div class="wrap hero-grid">
@@ -143,14 +151,15 @@ function renderSite(locale) {
       </div>
       <figure class="hero-visual">
         <div class="hero-slides">
-          ${photo("hero-forklift-operator.jpg", t("Illustration of a uniformed BayariQ worker moving a pallet by forklift"), 'class="home-hero-image" fetchpriority="high" width="1440" height="960"')}
-          ${photo("hero-warehouse-dispatch.jpg", t("Illustration of a uniformed BayariQ worker scanning cartons beside a forklift lane"), 'class="home-hero-image" aria-hidden="true" width="1440" height="960"')}
+          ${heroPhotos.map(([file, alt], index) => photo(file, t(alt),
+            `class="home-hero-image" width="1440" height="960" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy" aria-hidden="true"'}`
+          )).join("\n          ")}
         </div>
         <span class="hero-frame" aria-hidden="true"></span>
         <div class="hero-slide-controls" hidden>
-          <button class="hero-slide-selector" type="button" aria-pressed="true" aria-label="${escape(t("Show forklift operator"))}"></button>
-          <button class="hero-slide-selector" type="button" aria-pressed="false" aria-label="${escape(t("Show warehouse dispatch"))}"></button>
-          <button class="hero-rotation-toggle" type="button" data-pause-label="${escape(t("Pause slideshow"))}" data-play-label="${escape(t("Play slideshow"))}">${t("Pause slideshow")}</button>
+          ${heroPhotos.map(([, , label], index) =>
+            `<button class="hero-slide-selector" type="button" aria-pressed="${index === 0}" aria-label="${escape(t(label))}"></button>`
+          ).join("\n          ")}
         </div>
       </figure>
     </div>

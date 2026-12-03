@@ -40,10 +40,9 @@ const heroControls = document.querySelector(".hero-slide-controls");
 if (heroControls) {
   const slides = [...document.querySelectorAll(".home-hero-image")];
   const selectors = [...heroControls.querySelectorAll(".hero-slide-selector")];
-  const toggle = heroControls.querySelector(".hero-rotation-toggle");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let activeSlide = 0;
-  let rotationTimer;
+  let manuallySelected = false;
 
   function showSlide(nextSlide) {
     slides[activeSlide].setAttribute("aria-hidden", "true");
@@ -53,26 +52,19 @@ if (heroControls) {
     selectors[activeSlide].setAttribute("aria-pressed", "true");
   }
 
-  function setRotation(playing) {
-    window.clearInterval(rotationTimer);
-    rotationTimer = playing ? window.setInterval(() => {
-      if (!document.hidden) showSlide((activeSlide + 1) % slides.length);
-    }, 3500) : undefined;
-    toggle.textContent = playing ? toggle.dataset.pauseLabel : toggle.dataset.playLabel;
-  }
-
   selectors.forEach((selector, index) => {
     selector.addEventListener("click", () => {
-      setRotation(false);
+      manuallySelected = true;
       showSlide(index);
     });
   });
-  toggle.addEventListener("click", () => setRotation(rotationTimer === undefined));
-  reducedMotion.addEventListener("change", (event) => {
-    if (event.matches) setRotation(false);
-  });
+
+  window.setInterval(() => {
+    if (!document.hidden && !reducedMotion.matches && !manuallySelected && !heroControls.contains(document.activeElement)) {
+      showSlide((activeSlide + 1) % slides.length);
+    }
+  }, 3500);
   heroControls.hidden = false;
-  setRotation(!reducedMotion.matches);
 }
 
 const form = document.getElementById("quote-form");

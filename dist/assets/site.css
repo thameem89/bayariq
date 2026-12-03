@@ -217,7 +217,6 @@ h1 { font-size: clamp(2.9rem, 6.25vw, 6rem); }
   border-radius: 50%;
 }
 .hero-slide-selector[aria-pressed="true"]::before { background: var(--accent); }
-.hero-rotation-toggle { padding-inline: 8px; font: inherit; font-size: .875rem; font-weight: 700; }
 .hero-slide-controls button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .hero-frame {
   position: absolute;
