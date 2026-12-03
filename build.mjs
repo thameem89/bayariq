@@ -58,7 +58,7 @@ function renderSite(locale) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${escape(description)}">
   ${company.draft ? '<meta name="robots" content="noindex, nofollow">' : ""}
-  <meta name="theme-color" content="#0b2345">
+  <meta name="theme-color" content="#131f46">
   <title>${escape(title)} | ${name}</title>
   <link rel="icon" href="${escape(asset(company.favicon))}">
   <link rel="alternate" hreflang="${alternateLocale}" href="${alternate}">
