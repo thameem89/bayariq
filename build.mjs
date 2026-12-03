@@ -135,6 +135,9 @@ function renderSite(locale) {
   <section class="home-hero" aria-labelledby="home-title">
     <div class="wrap hero-grid">
       <div class="hero-copy">
+        <div class="capability-strip">
+          <strong>${t("Customs Clearance")}</strong><strong>${t("Storage")}</strong><strong>${t("Delivery")}</strong>
+        </div>
         <p class="eyebrow hero-caption">${t("A vision for a better deal.")}</p>
         <h1 id="home-title">${t("Make room")}<br class="hero-line-break"> <em>${t("for what’s next.")}</em></h1>
         <p class="hero-lead">${t("Explore flexible warehouse space, specialist storage and distribution planning for your inventory.")}</p>
@@ -164,9 +167,6 @@ function renderSite(locale) {
       </figure>
     </div>
   </section>
-  <div class="capability-strip"><div class="wrap capability-inner">
-    <strong>${t("Customs Clearance")}</strong><strong>${t("Storage")}</strong><strong>${t("Delivery")}</strong>
-  </div></div>
   <section class="section solutions-section"><div class="wrap">
     ${sectionHead(t("Storage solutions"), t("Storage for your industry"), t("Start with the requirements of the products you need to store."))}
     ${cards(services)}
