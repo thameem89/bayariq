@@ -334,7 +334,14 @@ h1 { font-size: clamp(2.9rem, 6.25vw, 6rem); }
   }
   .operation-marquee-repeat { display: flex; }
   .operation-marquee:hover .operation-marquee-track { animation-play-state: paused; }
-  .service-card.is-in-view { animation: card-enter 475ms ease-out both; }
+  .is-in-view { animation: scroll-reveal 520ms cubic-bezier(.2, .65, .3, 1) backwards; }
+  @media (min-width: 781px) {
+    .service-card.is-in-view:nth-child(2),
+    .detail-grid > .is-in-view:nth-child(2) { animation-delay: 55ms; }
+    .service-card.is-in-view:nth-child(3),
+    .detail-grid > .is-in-view:nth-child(3) { animation-delay: 110ms; }
+    .service-card.is-in-view:nth-child(4) { animation-delay: 165ms; }
+  }
   @media (hover: hover) {
     .floating-action:hover { transform: translateY(-3px); }
     .service-card:hover { transform: translateY(-3px); }
@@ -344,7 +351,7 @@ h1 { font-size: clamp(2.9rem, 6.25vw, 6rem); }
 }
 @keyframes hero-enter { from { opacity: .65; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes offer-marquee { to { transform: translateX(var(--marquee-end, -50%)); } }
-@keyframes card-enter { from { opacity: .7; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
+@keyframes scroll-reveal { from { opacity: .72; translate: 0 14px; } }
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 85px); align-items: center; }
 .split > img { height: 100%; min-height: 350px; max-height: 520px; aspect-ratio: 1.08; object-fit: cover; border-radius: 6px; }
 .split .button { margin-top: 26px; }

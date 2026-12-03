@@ -26,14 +26,22 @@ if (menu && navigation) {
 }
 
 if ("IntersectionObserver" in window && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
-  const cards = new IntersectionObserver((entries, observer) => {
+  const scrollReveal = new IntersectionObserver((entries, observer) => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
       entry.target.classList.add("is-in-view");
       observer.unobserve(entry.target);
     }
-  }, { threshold: 0.2 });
-  document.querySelectorAll(".service-card").forEach((card) => cards.observe(card));
+  }, { threshold: 0.2, rootMargin: "0px 0px -32px" });
+  const revealTargets = document.querySelectorAll([
+    ".service-card",
+    ".home-hero ~ .section > .wrap > .section-head",
+    ".home-hero ~ .section .split > *",
+    ".home-hero ~ .section .detail-grid:not(.detail-grid--stacked) > div",
+    ".home-hero ~ .section .faq > div:last-child",
+    ".home-hero ~ .cta-band .cta-inner"
+  ].join(", "));
+  revealTargets.forEach((target) => scrollReveal.observe(target));
 }
 
 const heroControls = document.querySelector(".hero-slide-controls");
