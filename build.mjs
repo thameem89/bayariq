@@ -142,13 +142,14 @@ function renderSite(locale) {
         </div>
       </div>
       <figure class="hero-visual">
-        ${photo("hero.jpg", t("Illustrative warehouse loading docks with delivery trucks"), 'class="home-hero-image" fetchpriority="high"')}
+        ${photo("hero-forklift-operator.jpg", t("Illustration of a uniformed BayariQ worker moving a pallet by forklift"), 'class="home-hero-image" fetchpriority="high" width="1440" height="960"')}
+        ${photo("hero-warehouse-dispatch.jpg", t("Illustration of a uniformed BayariQ worker scanning cartons beside a forklift lane"), 'class="home-hero-image home-hero-image--dispatch" width="1440" height="960"')}
         <span class="hero-frame" aria-hidden="true"></span>
       </figure>
     </div>
   </section>
   <div class="capability-strip"><div class="wrap capability-inner">
-    <span>${t("Specialist storage")}</span><span>${t("Inventory handling")}</span><span>${t("Distribution planning")}</span>
+    <span>${t("Customs Clearance")}</span><span>${t("Storage")}</span><span>${t("Delivery")}</span>
   </div></div>
   <section class="section solutions-section"><div class="wrap">
     ${sectionHead(t("Storage solutions"), t("Storage for your industry"), t("Start with the requirements of the products you need to store."))}
