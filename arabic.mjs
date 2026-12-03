@@ -22,7 +22,7 @@ export const arabic = new Map(Object.entries({
 
   "Warehousing & logistics in Saudi Arabia": "التخزين والخدمات اللوجستية في السعودية",
   "Explore warehousing, specialist storage and logistics planning in Saudi Arabia.": "تعرّف على حلول المستودعات والتخزين المتخصص والتخطيط اللوجستي في المملكة العربية السعودية.",
-  "A vision for A better Deal.": "رؤية لصفقة أفضل.",
+  "A vision for a better deal.": "رؤية لصفقة أفضل.",
   "Make room": "أفسح المجال",
   "for what’s next.": "لما هو قادم.",
   "Explore flexible warehouse space, specialist storage and distribution planning for your inventory.": "تعرّف على مساحات تخزين مرنة وحلول تخزين متخصصة، وخطّط لتوزيع مخزونك.",

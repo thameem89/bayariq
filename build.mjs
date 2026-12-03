@@ -135,7 +135,7 @@ function renderSite(locale) {
   <section class="home-hero" aria-labelledby="home-title">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow hero-caption">${t("A vision for A better Deal.")}</p>
+        <p class="eyebrow hero-caption">${t("A vision for a better deal.")}</p>
         <h1 id="home-title">${t("Make room")}<br class="hero-line-break"> <em>${t("for what’s next.")}</em></h1>
         <p class="hero-lead">${t("Explore flexible warehouse space, specialist storage and distribution planning for your inventory.")}</p>
         <p class="operation-marquee">

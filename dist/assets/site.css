@@ -152,7 +152,8 @@ button, summary { cursor: pointer; }
 }
 .hero-copy { min-width: 0; }
 .cta-band .eyebrow { color: var(--accent-on-dark); }
-.hero-caption { text-transform: none; }
+.hero-caption { font-size: 1.0625rem; text-transform: none; }
+.hero-caption::before { content: none; }
 h1 { font-size: clamp(2.9rem, 6.25vw, 6rem); }
 .home-hero h1 { font-size: clamp(3.05rem, 5.85vw, 5.75rem); margin-block: 18px 20px; text-wrap: initial; }
 @media (min-width: 781px) {
