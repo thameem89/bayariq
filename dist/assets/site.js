@@ -36,6 +36,45 @@ if ("IntersectionObserver" in window && window.matchMedia("(prefers-reduced-moti
   document.querySelectorAll(".service-card").forEach((card) => cards.observe(card));
 }
 
+const heroControls = document.querySelector(".hero-slide-controls");
+if (heroControls) {
+  const slides = [...document.querySelectorAll(".home-hero-image")];
+  const selectors = [...heroControls.querySelectorAll(".hero-slide-selector")];
+  const toggle = heroControls.querySelector(".hero-rotation-toggle");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let activeSlide = 0;
+  let rotationTimer;
+
+  function showSlide(nextSlide) {
+    slides[activeSlide].setAttribute("aria-hidden", "true");
+    selectors[activeSlide].setAttribute("aria-pressed", "false");
+    activeSlide = nextSlide;
+    slides[activeSlide].removeAttribute("aria-hidden");
+    selectors[activeSlide].setAttribute("aria-pressed", "true");
+  }
+
+  function setRotation(playing) {
+    window.clearInterval(rotationTimer);
+    rotationTimer = playing ? window.setInterval(() => {
+      if (!document.hidden) showSlide((activeSlide + 1) % slides.length);
+    }, 3500) : undefined;
+    toggle.textContent = playing ? toggle.dataset.pauseLabel : toggle.dataset.playLabel;
+  }
+
+  selectors.forEach((selector, index) => {
+    selector.addEventListener("click", () => {
+      setRotation(false);
+      showSlide(index);
+    });
+  });
+  toggle.addEventListener("click", () => setRotation(rotationTimer === undefined));
+  reducedMotion.addEventListener("change", (event) => {
+    if (event.matches) setRotation(false);
+  });
+  heroControls.hidden = false;
+  setRotation(!reducedMotion.matches);
+}
+
 const form = document.getElementById("quote-form");
 if (form) {
   if (document.documentElement.lang === "ar") {

@@ -142,14 +142,21 @@ function renderSite(locale) {
         </div>
       </div>
       <figure class="hero-visual">
-        ${photo("hero-forklift-operator.jpg", t("Illustration of a uniformed BayariQ worker moving a pallet by forklift"), 'class="home-hero-image" fetchpriority="high" width="1440" height="960"')}
-        ${photo("hero-warehouse-dispatch.jpg", t("Illustration of a uniformed BayariQ worker scanning cartons beside a forklift lane"), 'class="home-hero-image home-hero-image--dispatch" width="1440" height="960"')}
+        <div class="hero-slides">
+          ${photo("hero-forklift-operator.jpg", t("Illustration of a uniformed BayariQ worker moving a pallet by forklift"), 'class="home-hero-image" fetchpriority="high" width="1440" height="960"')}
+          ${photo("hero-warehouse-dispatch.jpg", t("Illustration of a uniformed BayariQ worker scanning cartons beside a forklift lane"), 'class="home-hero-image" aria-hidden="true" width="1440" height="960"')}
+        </div>
         <span class="hero-frame" aria-hidden="true"></span>
+        <div class="hero-slide-controls" hidden>
+          <button class="hero-slide-selector" type="button" aria-pressed="true" aria-label="${escape(t("Show forklift operator"))}"></button>
+          <button class="hero-slide-selector" type="button" aria-pressed="false" aria-label="${escape(t("Show warehouse dispatch"))}"></button>
+          <button class="hero-rotation-toggle" type="button" data-pause-label="${escape(t("Pause slideshow"))}" data-play-label="${escape(t("Play slideshow"))}">${t("Pause slideshow")}</button>
+        </div>
       </figure>
     </div>
   </section>
   <div class="capability-strip"><div class="wrap capability-inner">
-    <span>${t("Customs Clearance")}</span><span>${t("Storage")}</span><span>${t("Delivery")}</span>
+    <strong>${t("Customs Clearance")}</strong><strong>${t("Storage")}</strong><strong>${t("Delivery")}</strong>
   </div></div>
   <section class="section solutions-section"><div class="wrap">
     ${sectionHead(t("Storage solutions"), t("Storage for your industry"), t("Start with the requirements of the products you need to store."))}
